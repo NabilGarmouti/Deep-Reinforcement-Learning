@@ -1,0 +1,42 @@
+Voici une liste d’actions à réaliser pour rendre ton projet totalement conforme à l’énoncé, classées par ordre logique et efficacité (du plus structurant/urgent au plus “bonus”).
+On commence par ce qui est indispensable et structurant, puis on va vers l’analyse, l’UX, et enfin les bonus.
+1. Compléter la bibliothèque d’algorithmes
+[ ] Implémenter Sarsa (TD on-policy)
+[ ] Implémenter Monte Carlo ES (Exploring Starts)
+[ ] Implémenter On-policy first visit Monte Carlo Control
+[ ] Implémenter Off-policy Monte Carlo Control
+[ ] (Optionnel) Implémenter Expected Sarsa
+[ ] (Optionnel) Implémenter Dyna-Q+
+2. Expérimentations sur tous les environnements
+[ ] Créer un notebook d’analyse pour Monty Hall level 1
+[ ] Créer un notebook d’analyse pour Monty Hall level 2
+[ ] Créer un notebook d’analyse pour Rock Paper Scissors
+[ ] (Quand disponibles) Créer un notebook d’analyse pour chaque environnement secret
+3. Tester tous les algorithmes sur tous les environnements
+[ ] Appliquer chaque algorithme (y compris les nouveaux) sur chaque environnement
+[ ] Étudier l’impact des hyperparamètres (alpha, gamma, epsilon, etc.) sur chaque couple algo/env
+[ ] Comparer les performances, convergence, robustesse, etc.
+4. Visualisation et interaction
+[ ] S’assurer que chaque environnement a une méthode render() claire et agréable
+[ ] Ajouter un mode “play” (déroulement pas à pas d’une politique apprise)
+[ ] Ajouter un mode “manuel” (agent humain peut jouer dans chaque environnement)
+5. Sauvegarde et réutilisation
+[ ] Ajouter la sauvegarde des Q-tables, policies, value functions après apprentissage
+[ ] Ajouter la possibilité de charger et dérouler une politique sans réapprendre
+6. Rapport et livrables
+[ ] Rédiger un rapport synthétique (notebook + PDF) avec :
+Protocole expérimental
+Résultats (tableaux, courbes, heatmaps…)
+Analyse critique (quel algo marche le mieux où, pourquoi, limites…)
+Discussion sur les environnements mystères
+[ ] Fournir tout le code, les notebooks, les modèles entraînés
+7. Tests unitaires
+[ ] Vérifier/compléter les tests pour tous les nouveaux algorithmes et environnements
+Résumé visuel
+Algorithmes manquants
+Notebooks d’analyse pour chaque environnement
+Expérimentations croisées (tous algos × tous envs)
+Visualisation, mode play, mode manuel
+Sauvegarde/replay des politiques
+Rapport final
+Tests unitaires

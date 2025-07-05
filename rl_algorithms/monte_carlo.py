@@ -1,0 +1,103 @@
+import numpy as np
+import random
+
+class MonteCarlo:
+    """
+    Algorithme Monte Carlo pour l'apprentissage par renforcement.
+    """
+    def __init__(self, env, gamma=0.9, epsilon=0.1, episodes=500):
+        self.env = env
+        self.gamma = gamma      # Facteur de discount
+        self.epsilon = epsilon  # Taux d'exploration
+        self.episodes = episodes
+        # Q-table : dictionnaire {(état, action): valeur}
+        self.Q = {}
+        # Compteur pour chaque paire (état, action)
+        self.returns_count = {}
+
+    def get_Q(self, state, action):
+        return self.Q.get((state, action), 0.0)
+
+    def choose_action(self, state):
+        actions = self.env.get_actions(state)
+        if not actions:
+            return None
+        # ε-greedy
+        if random.random() < self.epsilon:
+            return random.choice(actions)
+        qs = [self.get_Q(state, a) for a in actions]
+        max_q = max(qs)
+        # En cas d'égalité, choisir aléatoirement parmi les meilleures
+        best_actions = [a for a, q in zip(actions, qs) if q == max_q]
+        return random.choice(best_actions)
+
+    def learn(self):
+        """Apprend la fonction Q et renvoie la récompense cumulée par épisode
+        pour un affichage de convergence.
+        """
+        rewards_history = []
+
+        for ep in range(self.episodes):
+            state = self.env.reset()
+            done = False
+            episode = []
+            total_reward = 0
+
+            while not done:
+                action = self.choose_action(state)
+                if action is None:
+                    break
+                next_state, reward, done, *_ = self.env.step(action)
+                episode.append((state, action, reward))
+                total_reward += reward
+                state = next_state
+
+            # Mise à jour de la Q-table à la fin de l'épisode
+            G = 0
+            for t in reversed(range(len(episode))):
+                state, action, reward = episode[t]
+                G = reward + self.gamma * G
+                # Mise à jour incrémentale de la Q-value
+                if (state, action) not in self.returns_count:
+                    self.returns_count[(state, action)] = 0
+                self.returns_count[(state, action)] += 1
+                self.Q[(state, action)] = self.get_Q(state, action) + (G - self.get_Q(state, action)) / self.returns_count[(state, action)]
+
+            rewards_history.append(total_reward)
+
+        return rewards_history
+
+    def extract_policy(self):
+        # Pour chaque état, choisir l'action avec la plus grande Q-value
+        policy = {}
+        for state in self.env.get_states():
+            actions = self.env.get_actions(state)
+            if not actions:
+                policy[state] = ['']
+                continue
+            qs = [self.get_Q(state, a) for a in actions]
+            max_q = max(qs)
+            best_actions = [a for a, q in zip(actions, qs) if q == max_q]
+            policy[state] = [random.choice(best_actions)]
+        return policy
+
+    def get_policy_array(self):
+        # Pour affichage avec render_policy (LineWorld: array 1D, GridWorld: array 2D)
+        if hasattr(self.env, 'shape'):
+            arr = np.full(self.env.shape + (1,), '', dtype=object)
+            policy = self.extract_policy()
+            for s, a in policy.items():
+                arr[s][0] = a[0]
+            return arr
+        else:
+            arr = np.full((self.env.size, 1), '', dtype=object)
+            policy = self.extract_policy()
+            for s, a in policy.items():
+                arr[s][0] = a[0]
+            return arr
+
+def main():
+    print("Monte Carlo algorithm")
+
+if __name__ == "__main__":
+    main()

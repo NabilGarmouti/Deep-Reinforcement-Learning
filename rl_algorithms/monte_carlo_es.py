@@ -1,0 +1,88 @@
+import numpy as np
+import random
+
+class MonteCarloES:
+    """
+    Algorithme Monte Carlo Exploring Starts (ES) pour l'apprentissage par renforcement.
+    """
+    def __init__(self, env, gamma=0.9, episodes=500):
+        self.env = env
+        self.gamma = gamma      # Facteur de discount
+        self.episodes = episodes
+        # Q-table : dictionnaire {(état, action): valeur}
+        self.Q = {}
+        # Compteur pour chaque paire (état, action)
+        self.returns_count = {}
+
+    def get_Q(self, state, action):
+        return self.Q.get((state, action), 0.0)
+    
+    def get_valid_actions(self, state):
+        if state[1] == 'step1':
+            return ['A', 'B', 'C']
+        elif state[1] == 'step2':
+            return ['keep', 'switch']
+        return []
+
+
+    def learn(self):
+        for ep in range(self.episodes):
+            # Exploring starts : choisir un état et une action de départ aléatoires
+            state = self.env.reset()
+            actions = self.env.get_actions(state)
+            if not actions:
+                continue
+            action = random.choice(actions)
+
+            done = False
+            episode = []
+            while not done:
+                next_state, reward, done, *_ = self.env.step(action)
+                episode.append((state, action, reward))
+                state = next_state
+                actions = self.env.get_actions(state)
+                if not actions or done:
+                    break
+                action = random.choice(actions)
+            # Mise à jour de la Q-table à la fin de l'épisode
+            G = 0
+            visited = set()
+            for t in reversed(range(len(episode))):
+                state, action, reward = episode[t]
+                G = reward + self.gamma * G
+                if (state, action) not in visited:
+                    visited.add((state, action))
+                    if (state, action) not in self.returns_count:
+                        self.returns_count[(state, action)] = 0
+                    self.returns_count[(state, action)] += 1
+                    self.Q[(state, action)] = self.get_Q(state, action) + (G - self.get_Q(state, action)) / self.returns_count[(state, action)]
+
+    def extract_policy(self):
+        # Pour chaque état, choisir l'action avec la plus grande Q-value
+        policy = {}
+        for state in self.env.get_states():
+            actions = self.env.get_actions(state)
+            if not actions:
+                policy[state] = ['']
+                continue
+            qs = [self.get_Q(state, a) for a in actions]
+            max_q = max(qs)
+            best_actions = [a for a, q in zip(actions, qs) if q == max_q]
+            policy[state] = [random.choice(best_actions)]
+        return policy
+
+    def get_policy_array(self):
+        # Pour affichage avec render_policy (LineWorld: array 1D, GridWorld: array 2D)
+        if hasattr(self.env, 'shape'):
+            arr = np.full(self.env.shape + (1,), '', dtype=object)
+            policy = self.extract_policy()
+            for s, a in policy.items():
+                arr[s][0] = a[0]
+            return arr
+        else:
+            arr = np.full((self.env.size, 1), '', dtype=object)
+            policy = self.extract_policy()
+            for s, a in policy.items():
+                arr[s][0] = a[0]
+            return arr 
+        
