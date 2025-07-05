@@ -1,5 +1,7 @@
 import builtins
 
+#Il permet aux notebooks d'utiliser plot_convergence() facilement
+
 try:
     from rl_utils.visualizer import plot_convergence  # noqa: F401
 except Exception:  # pragma: no cover
