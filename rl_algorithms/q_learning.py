@@ -41,8 +41,11 @@ class QLearning:
             state = self.env.reset()
             done = False
             total_reward = 0
+            steps = 0
+            max_steps = 1000  # Limite de pas par épisode pour éviter les boucles infinies
 
-            while not done:
+            while not done and steps < max_steps:
+                steps += 1
                 action = self.choose_action(state)
                 if action is None:
                     break

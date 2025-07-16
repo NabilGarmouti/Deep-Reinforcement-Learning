@@ -42,17 +42,29 @@ class MonteCarloOffPolicy:
         return random.choice(best_actions)
 
     def learn(self):
+        """Apprend la fonction Q et renvoie la récompense cumulée par épisode
+        pour un affichage de convergence.
+        """
+        rewards_history = []
+        
         for ep in range(self.episodes):
             state = self.env.reset()
             done = False
             episode = []
-            while not done:
+            steps = 0
+            max_steps = 1000  # Limite de pas par épisode pour éviter les boucles infinies
+            total_reward = 0
+            
+            while not done and steps < max_steps:
+                steps += 1
                 action = self.behavior_policy(state)
                 if action is None:
                     break
                 next_state, reward, done, *_ = self.env.step(action)
                 episode.append((state, action, reward))
+                total_reward += reward
                 state = next_state
+                
             G = 0
             W = 1
             for t in reversed(range(len(episode))):
@@ -74,6 +86,10 @@ class MonteCarloOffPolicy:
                 W = W / prob if prob > 0 else 0
                 if W == 0:
                     break
+                    
+            rewards_history.append(total_reward)
+            
+        return rewards_history
 
     def extract_policy(self):
         # Pour chaque état, choisir l'action avec la plus grande Q-value

@@ -16,16 +16,13 @@ class MonteCarloES:
 
     def get_Q(self, state, action):
         return self.Q.get((state, action), 0.0)
-    
-    def get_valid_actions(self, state):
-        if state[1] == 'step1':
-            return ['A', 'B', 'C']
-        elif state[1] == 'step2':
-            return ['keep', 'switch']
-        return []
-
 
     def learn(self):
+        """Apprend la fonction Q et renvoie la récompense cumulée par épisode
+        pour un affichage de convergence.
+        """
+        rewards_history = []
+        
         for ep in range(self.episodes):
             # Exploring starts : choisir un état et une action de départ aléatoires
             state = self.env.reset()
@@ -34,16 +31,22 @@ class MonteCarloES:
                 continue
             action = random.choice(actions)
 
-            done = False
             episode = []
-            while not done:
+            steps = 0
+            max_steps = 1000  # Limite de pas par épisode pour éviter les boucles infinies
+            total_reward = 0
+            
+            while steps < max_steps:
+                steps += 1
                 next_state, reward, done, *_ = self.env.step(action)
                 episode.append((state, action, reward))
+                total_reward += reward
                 state = next_state
                 actions = self.env.get_actions(state)
                 if not actions or done:
                     break
                 action = random.choice(actions)
+                
             # Mise à jour de la Q-table à la fin de l'épisode
             G = 0
             visited = set()
@@ -56,6 +59,10 @@ class MonteCarloES:
                         self.returns_count[(state, action)] = 0
                     self.returns_count[(state, action)] += 1
                     self.Q[(state, action)] = self.get_Q(state, action) + (G - self.get_Q(state, action)) / self.returns_count[(state, action)]
+                    
+            rewards_history.append(total_reward)
+            
+        return rewards_history
 
     def extract_policy(self):
         # Pour chaque état, choisir l'action avec la plus grande Q-value

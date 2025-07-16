@@ -31,12 +31,23 @@ class Sarsa:
         return random.choice(best_actions)
 
     def learn(self):
+        """Apprend la fonction Q et renvoie la récompense cumulée par épisode
+        pour un affichage de convergence.
+        """
+        rewards_history = []
+        
         for ep in range(self.episodes):
             state = self.env.reset()
             action = self.choose_action(state)
             done = False
-            while not done:
+            steps = 0
+            max_steps = 1000  # Limite de pas par épisode pour éviter les boucles infinies
+            total_reward = 0
+            
+            while not done and steps < max_steps:
+                steps += 1
                 next_state, reward, done, *_ = self.env.step(action)
+                total_reward += reward
                 next_action = self.choose_action(next_state)
                 # Mise à jour Sarsa
                 old_q = self.get_Q(state, action)
@@ -44,6 +55,10 @@ class Sarsa:
                 self.Q[(state, action)] = old_q + self.alpha * (reward + self.gamma * next_q - old_q)
                 state = next_state
                 action = next_action
+                
+            rewards_history.append(total_reward)
+            
+        return rewards_history
 
     def extract_policy(self):
         # Pour chaque état, choisir l'action avec la plus grande Q-value
