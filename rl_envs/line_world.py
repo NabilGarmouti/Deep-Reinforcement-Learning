@@ -31,18 +31,18 @@ class LineWorldEnv:
         if action not in self.actions:
             raise ValueError(f"Action invalide : {action}")
         if self.state in self.terminal_states:
-            return self.state, 0, True  # Déjà terminé
+            return self.state, 0, True, {}  # Déjà terminé
         if action == 'left':
             self.state = max(0, self.state - 1)
         else:
             self.state = min(self.size - 1, self.state + 1)
         # Récompense
         if self.state == 0:
-            return self.state, 1, True
+            return self.state, 1, True, {}
         elif self.state == self.size - 1:
-            return self.state, -1, True
+            return self.state, -1, True, {}
         else:
-            return self.state, 0, False
+            return self.state, 0, False, {}
 
     def render(self):
         """Affiche la ligne avec la position de l'agent."""

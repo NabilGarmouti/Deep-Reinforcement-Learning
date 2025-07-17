@@ -28,7 +28,7 @@ class GridWorldEnv:
 
     def step(self, action):
         if self.state in self.terminal_states:
-            return self.state, 0, True
+            return self.state, 0, True, {}
         x, y = self.state
         if action == 'up':
             nx, ny = x - 1, y
@@ -45,11 +45,11 @@ class GridWorldEnv:
             self.state = (nx, ny)
         # Récompense
         if self.state == self.goal:
-            return self.state, 1, True
+            return self.state, 1, True, {}
         elif self.state in self.traps:
-            return self.state, -1, True
+            return self.state, -1, True, {}
         else:
-            return self.state, 0, False
+            return self.state, 0, False, {}
 
     def get_states(self):
         """Retourne la liste de tous les états valides (hors murs)."""
