@@ -32,7 +32,7 @@ class PolicyIteration:
                 a = self.policy[s][0]
                 saved_state = self.env.state
                 self.env.state = s
-                next_state, reward, done = self.env.step(a)
+                next_state, reward, done, *_ = self.env.step(a)
                 self.env.state = saved_state
                 v_next = self.V[next_state] if hasattr(self.env, 'shape') else self.V[next_state]
                 if hasattr(self.env, 'shape'):
@@ -55,7 +55,7 @@ class PolicyIteration:
             for a in self.env.get_actions(s):
                 saved_state = self.env.state
                 self.env.state = s
-                next_state, reward, done = self.env.step(a)
+                next_state, reward, done, *_ = self.env.step(a)
                 self.env.state = saved_state
                 v_next = self.V[next_state] if hasattr(self.env, 'shape') else self.V[next_state]
                 action_value = reward + self.gamma * v_next
