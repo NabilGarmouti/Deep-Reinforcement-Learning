@@ -5,10 +5,14 @@ class MonteCarloOffPolicy:
     """
     Off-policy Monte Carlo Control avec importance sampling.
     """
-    def __init__(self, env, gamma=0.9, epsilon=0.1, episodes=500):
+    def __init__(self, env, gamma=0.9, epsilon=0.1, episodes=500,
+                 epsilon_decay=0.995, epsilon_min=0.01):
         self.env = env
         self.gamma = gamma      # Facteur de discount
-        self.epsilon = epsilon  # Pour la politique comportementale (exploration)
+        self.epsilon = epsilon  # Pour la politique comportementale (exploration initial)
+        self.epsilon_start = epsilon  # Sauvegarde epsilon initial
+        self.epsilon_decay = epsilon_decay  # Facteur de décroissance
+        self.epsilon_min = epsilon_min      # Epsilon minimum
         self.episodes = episodes
         # Q-table : dictionnaire {(état, action): valeur}
         self.Q = {}
@@ -88,6 +92,10 @@ class MonteCarloOffPolicy:
                     break
                     
             rewards_history.append(total_reward)
+            
+            # 🔄 EPSILON DECAY - Diminue epsilon après chaque épisode
+            if self.epsilon > self.epsilon_min:
+                self.epsilon = max(self.epsilon_min, self.epsilon * self.epsilon_decay)
             
         return rewards_history
 

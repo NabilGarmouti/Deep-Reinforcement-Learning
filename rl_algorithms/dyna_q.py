@@ -5,11 +5,15 @@ class DynaQ:
     """
     Algorithme Dyna-Q pour l'apprentissage par renforcement avec modélisation.
     """
-    def __init__(self, env, alpha=0.1, gamma=0.9, epsilon=0.1, episodes=500, n_planning=5):
+    def __init__(self, env, alpha=0.1, gamma=0.9, epsilon=0.1, episodes=500, n_planning=5,
+                 epsilon_decay=0.995, epsilon_min=0.01):
         self.env = env
         self.alpha = alpha      # Taux d'apprentissage
         self.gamma = gamma      # Facteur de discount
-        self.epsilon = epsilon  # Taux d'exploration
+        self.epsilon = epsilon  # Taux d'exploration initial
+        self.epsilon_start = epsilon  # Sauvegarde epsilon initial
+        self.epsilon_decay = epsilon_decay  # Facteur de décroissance
+        self.epsilon_min = epsilon_min      # Epsilon minimum
         self.episodes = episodes
         self.n_planning = n_planning  # Nombre de simulations de planification
         # Q-table : dictionnaire {(état, action): valeur}
@@ -91,6 +95,10 @@ class DynaQ:
                 state = next_state
 
             rewards_history.append(total_reward)
+            
+            # 🔄 EPSILON DECAY - Diminue epsilon après chaque épisode
+            if self.epsilon > self.epsilon_min:
+                self.epsilon = max(self.epsilon_min, self.epsilon * self.epsilon_decay)
 
         return rewards_history
 

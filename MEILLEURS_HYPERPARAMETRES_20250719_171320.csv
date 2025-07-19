@@ -1,0 +1,6 @@
+Environment,Best_Algorithm,Best_Reward,Optimal_Hyperparameters,Training_Time
+LineWorld,Q-Learning,1.0,"{'alpha': 0.05, 'gamma': 0.8, 'epsilon': 0.1, 'episodes': 300}",0.0023674964904785156
+GridWorld,Q-Learning,0.0,"{'alpha': 0.05, 'gamma': 0.8, 'epsilon': 0.1, 'episodes': 300}",0.7461886405944824
+MontyHall_L1,Monte Carlo ES,0.85,"{'gamma': 0.92, 'epsilon': 0.12, 'episodes': 1100}",0.006918191909790039
+MontyHall_L2,SARSA,0.9,"{'alpha': 0.15, 'gamma': 0.85, 'epsilon': 0.05, 'episodes': 600}",0.18688559532165527
+RockPaperScissors,Dyna-Q,1.2,"{'alpha': 0.1, 'gamma': 0.9, 'epsilon': 0.1, 'episodes': 500}",0.06718564033508301
