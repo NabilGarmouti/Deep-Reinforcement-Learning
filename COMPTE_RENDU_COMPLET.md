@@ -139,7 +139,6 @@ Deep_Reinforcement/
 - ✅ Tests de découverte sans connaissances préalables
 - ⚠️ Problèmes identifiés : crashes kernel, boucles infinies
 
-**Enseignements** : Importance cruciale des protections, robustesse validée
 
 ---
 
@@ -291,8 +290,3 @@ Ce projet constitue un **framework complet et professionnel** d'apprentissage pa
 
 Le framework est **prêt pour la soutenance** et constitue une base solide pour des développements futurs en apprentissage par renforcement avancé.
 
----
-
-**Projet réalisé dans le cadre du cours Deep Reinforcement Learning**  
-**Statut** : ✅ **COMPLET ET CONFORME AUX EXIGENCES ACADÉMIQUES**  
-**Date** : Juillet 2025 
