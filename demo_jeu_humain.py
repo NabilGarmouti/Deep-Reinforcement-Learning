@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""
-Script de démonstration pour jouer manuellement dans les environnements RL.
-Permet de tester tous les environnements en mode agent humain.
-"""
+
 
 import sys
 import os
 
 # Ajout du chemin du projet
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 
 from rl_utils.human_agent import start_human_mode
 from rl_envs.grid_world import GridWorldEnv
